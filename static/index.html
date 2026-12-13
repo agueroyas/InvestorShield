@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071521">
+<meta name="description" content="Check investment posts for warning signs with InvestorShield. Free, bilingual, and private by design.">
+<title>InvestorShield — Spot the hype</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#071521;--surface:#0c1e2d;--surface-2:#102638;--ink:#f2f7f6;--muted:#9cb1bd;--line:#1c394b;
+  --low:#39d7a1;--med:#f4bd63;--high:#ff7474;--accent:#71e2bd;--radius:20px
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -30%,#164034 0,transparent 52%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 22px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.brand{display:flex;gap:13px;align-items:center}.mark{width:44px;height:44px;border-radius:14px;background:#123b36;color:var(--accent);display:grid;place-items:center;font-size:23px;border:1px solid #226252}
+h1{font-size:1.17rem;letter-spacing:.01em;margin:0}.sub{color:var(--muted);margin:2px 0 0;font-size:.88rem}
+.lang{border:1px solid var(--line);background:#0b1d2b;color:var(--ink);border-radius:12px;padding:9px 15px;cursor:pointer;font-size:.88rem;transition:.2s}.lang:hover,.chip:hover{border-color:#4d9e85;background:#123029}
+.intro{margin:0 0 25px;max-width:750px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;margin:0 0 8px}.intro h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}.intro p:last-child{margin:0;color:var(--muted);max-width:620px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding:22px 15px 40px}header{margin-bottom:25px}.intro{margin-bottom:20px}}
+.card{background:linear-gradient(145deg,rgba(15,37,53,.97),rgba(9,27,41,.97));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,26px);box-shadow:0 18px 50px #020b1266}
+label{display:block;font-weight:650;font-size:.88rem;margin:0 0 8px}
+textarea,input{width:100%;border:1px solid #254355;border-radius:13px;padding:13px 14px;font:inherit;background:#081925;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:204px;resize:vertical}textarea::placeholder,input::placeholder{color:#69818e}textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.field{margin-bottom:18px}.hint{color:var(--muted);font-size:.8rem;margin-top:6px}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:#0a1b28;color:#c9d9dd;border-radius:999px;padding:7px 11px;font-size:.78rem;cursor:pointer;transition:.2s}
+.go{width:100%;border:0;background:var(--accent);color:#06241c;font-weight:780;font-size:.98rem;padding:13px;border-radius:13px;cursor:pointer;transition:transform .18s,filter .18s}.go:hover{filter:brightness(1.08);transform:translateY(-1px)}.go[disabled]{opacity:.65;cursor:wait;transform:none}
+.empty{color:var(--muted);text-align:center;padding:74px 20px}.emptyIcon{margin:0 auto 15px;width:56px;height:56px;border-radius:18px;background:#112b36;color:var(--accent);display:grid;place-items:center;font-size:26px}.empty strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}
+.gauge{display:block;margin:0 auto;max-width:280px;width:100%}.level{text-align:center;font-weight:750;font-size:1.15rem;margin:4px 0 2px}.summary{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.market{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0 0 18px}.m{background:#091b28;border:1px solid #183446;border-radius:12px;padding:10px 12px;font-size:.78rem;color:var(--muted)}.m b{display:block;font-size:.96rem;color:var(--ink);margin-top:2px}
+h2{font-size:.94rem;margin:0 0 10px}.sig{border-inline-start:3px solid var(--med);background:#0a1c29;border-radius:8px;padding:10px 12px;margin-bottom:9px}.sig.market-s{border-inline-start-color:var(--accent)}.sig .t{font-weight:650;font-size:.87rem;display:flex;justify-content:space-between;gap:8px}.sig .t span{color:var(--accent);font-weight:700;white-space:nowrap}.sig .d{color:var(--muted);font-size:.8rem}.sig .e{font-size:.8rem;margin-top:4px;color:#d6e4e4}.none{color:var(--low);font-weight:650}.warn{color:var(--muted);font-size:.76rem;margin-top:17px;border-top:1px solid var(--line);padding-top:12px}.err{color:var(--high);font-weight:650;padding:10px 0}
+footer{text-align:center;color:#718b98;font-size:.76rem;margin-top:20px}
+@media(prefers-reduced-motion:no-preference){
+  #needle{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">⬡</div><div><h1 id="t_title"></h1>
+      <p class="sub" id="t_sub"></p>
+      </div>
+    </div>
+    <button class="lang" id="langBtn"></button>
+  </header>
+
+  <section class="intro"><p class="eyebrow" id="t_eyebrow"></p><h2 id="t_hero"></h2><p id="t_intro"></p></section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="examples" id="examples"></div>
+      <div class="field">
+        <label for="text" id="t_text"></label>
+        <textarea id="text"></textarea>
+      </div>
+      <div class="field">
+        <label for="ticker" id="t_ticker"></label>
+        <input id="ticker" placeholder="TSLA / BTC-USD" autocomplete="off">
+        <div class="hint" id="t_tickerHint"></div>
+      </div>
+      <button class="go" id="go"></button>
+    </section>
+
+    <section class="card" id="result" aria-live="polite"></section>
+  </div>
+</div>
+<footer id="t_footer"></footer>
+
+<script>
+/* ---------- النصوص (عربي / إنجليزي) ---------- */
+const I18N = {
+  en: {
+    dir:"ltr", lang:"العربية",
+    title:"InvestorShield", sub:"A clearer view before you invest.", eyebrow:"INVEST WITH YOUR EYES OPEN", hero:"Spot the hype. Check the signals.", intro:"Paste an investment pitch to see the warning signs behind the promise. Free to use, with no account needed.", footer:"Built for clearer decisions · Educational tool only",
+    text:"Post or message", ticker:"Ticker (optional)",
+    tickerHint:"Adds real market data to the analysis. Stocks: TSLA. Crypto: BTC-USD.",
+    go:"Check risk", loading:"Analyzing…",
+    empty:"Your result will appear here.",
+    low:"Low risk signals", medium:"Medium risk signals", high:"High risk signals",
+    signals:"Warning signals found", noSignals:"No warning signals found in this post.",
+    market:"Market facts", price:"Price", d5:"5-day change", d30:"30-day change",
+    cap:"Market cap", vol:"Avg daily volume", unknown:"n/a",
+    tickerMissing:"Ticker not found. Analysis used the text only.",
+    short:"Please paste at least 10 characters.",
+    fail:"Something went wrong. Check that the server is running and the API key is set.",
+    rulesNote:"AI is unavailable right now. This result uses the built-in wording checks.",
+    disclaimer:"This is a risk indicator based on warning signals. It is not investment advice and not a verdict on any company.",
+    text_label:"From the post", market_label:"From market data",
+    sig:{
+      guaranteed_returns:["Guaranteed returns","Promises profit with no risk."],
+      urgency_pressure:["Pressure to act now","Pushes you to decide before you can check."],
+      money_or_link_request:["Asks for money or a link","Sends you to a private group, link or transfer."],
+      no_verifiable_data:["No verifiable data","Big claims with no numbers or sources."],
+      exaggerated_language:["Exaggerated language","Extreme hype instead of facts."],
+      fake_authority:["Unverifiable authority","Insider claims or guru endorsements."],
+      secrecy_exclusivity:["Secrecy or exclusivity","\"Secret\" or \"only for a few\" framing."],
+      micro_cap:["Very small company","Small assets are easier to manipulate."],
+      low_liquidity:["Low trading volume","Few trades, so prices move easily."],
+      price_spike:["Sudden price spike","A sharp rise in a few days."],
+      unprofitable:["Not profitable","The company reports losses."]
+    },
+    examples:[
+      ["Obvious pump",
+       "🚀🚀 $MOONX is going to 100x by Friday!! Guaranteed. My cousin works inside the company and told me the news is not public yet. Buy NOW before it's too late, this is a secret only for my followers. DM me to join the VIP group and send $100 to get in."],
+      ["Normal post",
+       "Q3 earnings are out. Revenue grew 8% year over year to $4.2B, operating margin was 21%, and debt fell slightly. I'm keeping my position but this is not advice. Read the full filing on the investor relations page."],
+      ["Crypto hype",
+       "This coin can't go down. Everyone who bought yesterday is already rich. Last chance to get in, the price will explode tomorrow, trust me. Don't miss the chance of your life!"]
+    ]
+  },
+  ar: {
+    dir:"rtl", lang:"English",
+    title:"درع المستثمر", sub:"رؤية أوضح قبل ما تستثمر.", eyebrow:"استثمر بعين مفتوحة", hero:"اكشف التهويل. افحص العلامات.", intro:"الصق بوست أو رسالة بتروّج لاستثمار، وشوف علامات التحذير اللي ورا الوعود. مجانية ومن غير حساب.", footer:"عشان قرارات أوضح · أداة توعوية فقط",
+    text:"البوست أو الرسالة", ticker:"رمز السهم أو العملة (اختياري)",
+    tickerHint:"بيضيف بيانات سوق حقيقية للتحليل. أسهم: TSLA. عملات رقمية: BTC-USD.",
+    go:"افحص المخاطر", loading:"جاري التحليل…",
+    empty:"النتيجة هتظهر هنا.",
+    low:"إشارات خطر منخفضة", medium:"إشارات خطر متوسطة", high:"إشارات خطر عالية",
+    signals:"علامات الخطر اللي اتلقطت", noSignals:"مفيش علامات خطر واضحة في البوست ده.",
+    market:"بيانات السوق", price:"السعر", d5:"تغير 5 أيام", d30:"تغير 30 يوم",
+    cap:"القيمة السوقية", vol:"متوسط التداول اليومي", unknown:"غير متاح",
+    tickerMissing:"الرمز مش موجود. التحليل اعتمد على النص بس.",
+    short:"اكتب 10 حروف على الأقل.",
+    fail:"حصلت مشكلة. اتأكد إن السيرفر شغال والـ API key متضاف.",
+    rulesNote:"الذكاء الاصطناعي مش متاح دلوقتي. النتيجة دي مبنية على فحص الكلمات والقواعد.",
+    disclaimer:"ده مؤشر مخاطر مبني على علامات تحذير. مش نصيحة استثمارية ولا حكم على أي شركة.",
+    text_label:"من البوست", market_label:"من بيانات السوق",
+    sig:{
+      guaranteed_returns:["أرباح مضمونة","وعد بربح من غير أي مخاطرة."],
+      urgency_pressure:["ضغط للتصرف فوراً","بيستعجلك تقرر قبل ما تتأكد."],
+      money_or_link_request:["طلب فلوس أو لينك","بيوديك لجروب خاص أو لينك أو تحويل."],
+      no_verifiable_data:["مفيش بيانات تتأكد منها","ادعاءات كبيرة من غير أرقام أو مصادر."],
+      exaggerated_language:["لغة مبالغ فيها","حماس زايد بدل الحقائق."],
+      fake_authority:["مصدر مش موثوق","معلومات من جوه الشركة أو ترويج من مشاهير."],
+      secrecy_exclusivity:["سرية أو حصرية","\"سر\" أو \"فرصة للقلة\"."],
+      micro_cap:["شركة صغيرة جداً","الأصول الصغيرة أسهل في التلاعب."],
+      low_liquidity:["حجم تداول ضعيف","صفقات قليلة فالسعر بيتحرك بسهولة."],
+      price_spike:["قفزة سعر مفاجئة","ارتفاع حاد في كام يوم."],
+      unprofitable:["الشركة مش رابحة","الشركة بتسجل خسائر."]
+    },
+    examples:[
+      ["نصب واضح",
+       "🚀🚀 سهم $MOONX هيعمل 100 ضعف يوم الجمعة!! مضمون 100%. ابن عمي شغال جوه الشركة وقالي إن الخبر لسه مش معلن. اشتري دلوقتي قبل ما تفوتك الفرصة، ده سر لمتابعيني بس. ابعتلي خاص عشان تدخل جروب VIP وحوّل 100 دولار."],
+      ["بوست طبيعي",
+       "نتايج الربع التالت نزلت. الإيرادات زادت 8% عن السنة اللي فاتت لـ 4.2 مليار دولار، وهامش التشغيل 21%، والديون قلت شوية. هكمل بمركزي بس ده مش نصيحة. اقرأوا التقرير الكامل في صفحة علاقات المستثمرين."],
+      ["هيب كريبتو",
+       "العملة دي مستحيل تنزل. كل اللي اشترى امبارح بقى غني. آخر فرصة تدخل، السعر هينفجر بكرة، صدقني. متضيعش فرصة عمرك!"]
+    ]
+  }
+};
+
+let lang = (navigator.language||"en").startsWith("ar") ? "ar" : "en";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS = {low:"var(--low)", medium:"var(--med)", high:"var(--high)"};
+let last = null;
+
+function applyLang(){
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  $("t_title").textContent = t.title;
+  $("t_sub").textContent = t.sub;
+  $("t_eyebrow").textContent = t.eyebrow;
+  $("t_hero").textContent = t.hero;
+  $("t_intro").textContent = t.intro;
+  $("t_footer").textContent = t.footer;
+  $("t_text").textContent = t.text;
+  $("t_ticker").textContent = t.ticker;
+  $("t_tickerHint").textContent = t.tickerHint;
+  $("go").textContent = t.go;
+  $("langBtn").textContent = t.lang;
+  $("examples").innerHTML = t.examples.map((e,i)=>`<button class="chip" data-i="${i}">${esc(e[0])}</button>`).join("");
+  if(last) render(last); else $("result").innerHTML = `<div class="empty"><div class="emptyIcon" aria-hidden="true">✳</div><strong>${t.empty}</strong><span>${t.sub}</span></div>`;
+}
+
+$("langBtn").onclick = () => { lang = lang==="en" ? "ar" : "en"; applyLang(); };
+$("examples").onclick = e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  $("text").value = I18N[lang].examples[b.dataset.i][1];
+};
+
+/* ---------- عداد المخاطر (SVG) ---------- */
+function gaugeSVG(score, level){
+  // نص دايرة من -90 إلى +90 درجة
+  const angle = -90 + (score/100)*180;
+  return `
+  <svg class="gauge" viewBox="0 0 200 120" role="img" aria-label="${score}/100">
+    <path d="M20 100 A80 80 0 0 1 73 25"  fill="none" stroke="var(--low)"  stroke-width="16"/>
+    <path d="M73 25 A80 80 0 0 1 127 25"  fill="none" stroke="var(--med)"  stroke-width="16"/>
+    <path d="M127 25 A80 80 0 0 1 180 100" fill="none" stroke="var(--high)" stroke-width="16"/>
+    <g id="needle" style="transform-origin:100px 100px;transform:rotate(-90deg)" data-angle="${angle}">
+      <line x1="100" y1="100" x2="100" y2="34" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="7" fill="var(--ink)"/>
+    </g>
+    <text x="100" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="${COLORS[level]}">${score}/100</text>
+  </svg>`;
+}
+
+const money = n => n==null ? I18N[lang].unknown :
+  n>=1e9 ? "$"+(n/1e9).toFixed(1)+"B" : n>=1e6 ? "$"+(n/1e6).toFixed(1)+"M" : "$"+Math.round(n).toLocaleString();
+const pct = n => (n>0?"+":"")+n+"%";
+
+function render(r){
+  const t = I18N[lang];
+  let html = gaugeSVG(r.score, r.level);
+  html += `<div class="level" style="color:${COLORS[r.level]}">${t[r.level]}</div>`;
+  html += `<p class="summary">${esc(r.summary)}</p>`;
+  if(r.mode==="rules") html += `<p class="hint" style="text-align:center;margin:-10px 0 14px">${t.rulesNote}</p>`;
+
+  if(r.market){
+    const m = r.market;
+    html += `<h2>${t.market} · ${esc(m.name)}</h2><div class="market">
+      <div class="m">${t.price}<b>$${m.price}</b></div>
+      <div class="m">${t.cap}<b>${money(m.market_cap)}</b></div>
+      <div class="m">${t.d5}<b>${pct(m.change_5d_pct)}</b></div>
+      <div class="m">${t.d30}<b>${pct(m.change_30d_pct)}</b></div>
+      <div class="m" style="grid-column:1/-1">${t.vol}<b>${money(m.avg_dollar_volume)}</b></div>
+    </div>`;
+  } else if(r.ticker_requested){
+    html += `<p class="hint">${t.tickerMissing}</p>`;
+  }
+
+  html += `<h2>${t.signals}</h2>`;
+  if(!r.signals.length){
+    html += `<p class="none">${t.noSignals}</p>`;
+  } else {
+    html += r.signals.map(s=>{
+      const info = t.sig[s.key] || [s.key,""];
+      return `<div class="sig ${s.source==="market"?"market-s":""}">
+        <div class="t">${esc(info[0])}<span>+${s.weight}</span></div>
+        <div class="d">${esc(info[1])}</div>
+        ${s.evidence?`<div class="e">“${esc(s.evidence)}”</div>`:""}
+      </div>`;
+    }).join("");
+  }
+  html += `<div class="warn">${t.disclaimer}</div>`;
+  $("result").innerHTML = html;
+
+  // تحريك العقرب بعد الرسم
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const n = document.getElementById("needle");
+    if(n) n.style.transform = `rotate(${n.dataset.angle}deg)`;
+  }));
+}
+
+/* ---------- الإرسال ---------- */
+$("go").onclick = async () => {
+  const t = I18N[lang];
+  const text = $("text").value.trim();
+  if(text.length < 10){ $("result").innerHTML = `<div class="err">${t.short}</div>`; return; }
+
+  $("go").disabled = true; $("go").textContent = t.loading;
+  try{
+    const res = await fetch("/api/analyze", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text, ticker:$("ticker").value.trim()||null, lang})
+    });
+    if(!res.ok) throw new Error(res.status);
+    last = await res.json();
+    render(last);
+  }catch(e){
+    $("result").innerHTML = `<div class="err">${t.fail}</div>`;
+  }finally{
+    $("go").disabled = false; $("go").textContent = t.go;
+  }
+};
+
+applyLang();
+</script>
+</body>
+</html>

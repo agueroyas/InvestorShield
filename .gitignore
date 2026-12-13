@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vercel/
+.pytest_cache/
+zip-source/
+*.zip
+index-2.html
+requirements-1.txt
